@@ -1,49 +1,46 @@
-import React from 'react';
-import { Helmet } from 'react-helmet-async';
+import React, { useEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 
-// Global Components
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import FloatingWhatsApp from './components/FloatingWhatsApp';
+// Layout
+import Layout from './layouts/Layout';
 
-// Sections
-import Hero from './components/sections/Hero';
-import About from './components/sections/About';
-import Products from './components/sections/Products';
-import Process from './components/sections/Process';
-import WomenEmpowerment from './components/sections/WomenEmpowerment';
-import Quality from './components/sections/Quality';
-import Testimonials from './components/sections/Testimonials';
-import FAQ from './components/sections/FAQ';
-import Inquiry from './components/sections/Inquiry';
+// Pages
+import Home from './pages/Home';
+import Manufacturer from './pages/Manufacturer';
+import Wholesale from './pages/Wholesale';
+import Distributor from './pages/Distributor';
+import BulkOrders from './pages/BulkOrders';
+import Export from './pages/Export';
+import Retail from './pages/Retail';
+import Blog from './pages/Blog';
+import BlogPost from './pages/BlogPost';
+
+// Scroll to top on route change
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+};
 
 function App() {
   return (
     <>
-      <Helmet>
-        <title>Riddhi Agro Food Products | Premium Papad Manufacturer</title>
-        <meta name="description" content="Riddhi Agro Food Products - Manufacturer of premium Urad, Moong, Chana, and Masala papads based in Jodhpur, Rajasthan. Authentic handmade quality, empowering over 200 women." />
-        <meta property="og:title" content="Riddhi Agro Food Products | Premium Papad Manufacturer" />
-        <meta property="og:description" content="Authentic handmade Rajasthani papads. FSSAI Certified. Discover our premium range." />
-        <meta property="og:type" content="website" />
-      </Helmet>
-      
-      <Navbar />
-      
-      <main>
-        <Hero />
-        <About />
-        <Products />
-        <Process />
-        <WomenEmpowerment />
-        <Quality />
-        <Testimonials />
-        <FAQ />
-        <Inquiry />
-      </main>
-
-      <Footer />
-      <FloatingWhatsApp />
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="manufacturer" element={<Manufacturer />} />
+          <Route path="wholesale" element={<Wholesale />} />
+          <Route path="distributor" element={<Distributor />} />
+          <Route path="bulk-orders" element={<BulkOrders />} />
+          <Route path="export" element={<Export />} />
+          <Route path="retail" element={<Retail />} />
+          <Route path="blog" element={<Blog />} />
+          <Route path="blog/:id" element={<BlogPost />} />
+        </Route>
+      </Routes>
     </>
   );
 }

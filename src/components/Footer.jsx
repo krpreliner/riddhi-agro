@@ -1,5 +1,6 @@
 import React from 'react';
 import { Mail, Phone, MapPin } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import './Footer.css';
 
 const Footer = () => {
@@ -22,24 +23,26 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div className="footer-links">
-            <h3 className="footer-title">Quick Links</h3>
+            <h3 className="footer-title">Company</h3>
             <ul>
-              <li><a href="#home">Home</a></li>
-              <li><a href="#about">About Us</a></li>
-              <li><a href="#products">Products</a></li>
-              <li><a href="#quality">Quality</a></li>
-              <li><a href="#contact">Contact</a></li>
+              <li><Link to="/">Home</Link></li>
+              <li><a href="/#about">About Us</a></li>
+              <li><a href="/#quality">Our Quality</a></li>
+              <li><Link to="/blog">Industry Blog</Link></li>
+              <li><a href="/#contact">Contact</a></li>
             </ul>
           </div>
 
-          {/* Products */}
+          {/* B2B Solutions */}
           <div className="footer-links">
-            <h3 className="footer-title">Our Products</h3>
+            <h3 className="footer-title">B2B Solutions</h3>
             <ul>
-              <li><a href="#products">Urad Papad</a></li>
-              <li><a href="#products">Moong Papad</a></li>
-              <li><a href="#products">Chana Papad</a></li>
-              <li><a href="#products">Masala Papad</a></li>
+              <li><Link to="/manufacturer">Papad Manufacturer</Link></li>
+              <li><Link to="/wholesale">Wholesale Dealer</Link></li>
+              <li><Link to="/distributor">Distributor Network</Link></li>
+              <li><Link to="/bulk-orders">Bulk Orders</Link></li>
+              <li><Link to="/export">Global Export</Link></li>
+              <li><Link to="/retail">Retail Partners</Link></li>
             </ul>
           </div>
 
@@ -64,7 +67,7 @@ const Footer = () => {
         </div>
 
         <div className="footer-bottom">
-          <p>&copy; {new Date().getFullYear()} Riddhi Agro Food Products. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Riddhi Agro Food Products. FSSAI License No. 12221032000921. All rights reserved.</p>
         </div>
       </div>
     </footer>

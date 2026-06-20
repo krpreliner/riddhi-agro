@@ -104,7 +104,7 @@ const Products = () => {
             >
               <div className="product-image-container">
                 {product.tag && <span className="product-tag">{product.tag}</span>}
-                <img src={product.image} alt={product.name} className="product-image" />
+                <img src={product.image} alt={`${product.name} - Wholesale Papad Supplier India`} className="product-image" loading="lazy" />
                 
                 {/* Hover Overlay */}
                 <div className="product-overlay">
